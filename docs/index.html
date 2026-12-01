@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sneaky Dice — каталог</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Sneaky Dice <span>каталог</span></h1>
+    <input id="q" type="search" placeholder="Поиск: название, описание, автор, файл…" autocomplete="off">
+    <select id="sort">
+      <option value="date">Сначала новые</option>
+      <option value="level">По уровню</option>
+      <option value="title">По названию</option>
+    </select>
+  </header>
+
+  <div class="layout">
+    <aside class="filters">
+      <section>
+        <h2>Категория</h2>
+        <div id="cats" class="list"></div>
+      </section>
+
+      <section id="sub-section">
+        <h2>Подкатегория</h2>
+        <div id="subs" class="list"></div>
+      </section>
+
+      <section id="party-section">
+        <h2>Партия</h2>
+        <label class="row">Уровень <input id="level" type="number" min="1" max="20" placeholder="любой"></label>
+        <label class="row">Игроков <input id="players" type="number" min="1" max="10" placeholder="любое"></label>
+        <label class="check"><input id="known-level" type="checkbox"> только с известным уровнем</label>
+      </section>
+
+      <section>
+        <h2>Теги</h2>
+        <div id="tags" class="chips"></div>
+      </section>
+
+      <section>
+        <h2>Система</h2>
+        <select id="system"><option value="">Любая</option></select>
+        <h2>Язык</h2>
+        <select id="lang">
+          <option value="">Любой</option>
+          <option value="ru">Русский</option>
+          <option value="en">Английский</option>
+        </select>
+      </section>
+
+      <section>
+        <h2>Моё</h2>
+        <label class="check"><input id="fav-only" type="checkbox"> только избранное ★</label>
+        <label class="check"><input id="hide-played" type="checkbox"> скрыть сыгранное ✓</label>
+      </section>
+
+      <button id="reset" type="button">Сбросить фильтры</button>
+    </aside>
+
+    <main>
+      <p id="count" class="count"></p>
+      <div id="cards" class="cards"></div>
+      <p id="more-wrap"><button id="more" type="button">Показать ещё</button></p>
+    </main>
+  </div>
+
+  <template id="card-tpl">
+    <article class="card">
+      <a class="thumb" target="_blank" rel="noopener"></a>
+      <div class="body">
+        <div class="head">
+          <h3 class="title"></h3>
+          <div class="actions">
+            <button class="fav" type="button" title="В избранное">☆</button>
+            <button class="played" type="button" title="Отметить сыгранным">✓</button>
+          </div>
+        </div>
+        <p class="meta"></p>
+        <p class="tags"></p>
+        <p class="summary"></p>
+        <p class="note"></p>
+        <details class="files"><summary></summary><ul></ul></details>
+        <p class="links"><a class="tg" target="_blank" rel="noopener">пост в Telegram</a></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+# экспорт Telegram (24 ГБ материалов) и извлечённые из него тексты — только локально
+ChatExport_*/
+data/text/
+data/head/
+data/fullread/
+data/batches/
+data/fullread_*.json
+data/covers/
